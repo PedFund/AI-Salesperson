@@ -1,4 +1,12 @@
-# Деплой ВайбМайнд — подробная инструкция
+# Публикация ВайбМайнд
+
+## VibeMind Pro
+
+`vibemind.pro` получает код из [ветки `codex/vibemind-pro-mirror`](https://github.com/PedFund/AI-Salesperson/tree/codex/vibemind-pro-mirror) в репозитории PedFund. Публикация использует результат проверки `mirror-ci.yml` в том же репозитории.
+
+На VPS `.pro` публикацию запускает `vibemind-pro-preview-deploy.service`. Работающий релиз находится в `/opt/vibemind-pro/current`.
+
+## Историческая инструкция для vibemind.by
 
 Прод: **https://vibemind.by** — VPS (Ubuntu 24.04), Next.js за nginx с HTTPS.
 
@@ -117,7 +125,7 @@ ssh -i ~/.ssh/vibemind_deploy root@81.177.214.84 "systemctl restart ai-salespers
 | Веб-сервер | nginx (80 → 443 редирект, проксирует на `127.0.0.1:3100`) |
 | TLS-сертификат | Let's Encrypt, автопродление через `certbot.timer` |
 | База данных | SQLite `/opt/ai-salesperson/prod.db` |
-| Репозиторий | https://github.com/ivanovich1071/AI-Salesperson |
+| Репозиторий | `origin` в существующем каталоге `/opt/ai-salesperson` |
 
 ---
 
@@ -272,7 +280,7 @@ ssh -i ~/.ssh/vibemind_deploy root@81.177.214.84 "cd /opt/ai-salesperson && node
 2. Node.js 20: `curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt install -y nodejs`
 3. Swap 2 ГБ (при 1 ГБ RAM): `fallocate -l 2G /swapfile2 && chmod 600 /swapfile2 && mkswap /swapfile2 && swapon /swapfile2 && echo '/swapfile2 none swap sw 0 0' >> /etc/fstab`
 4. `useradd -r -m -d /opt/ai-salesperson -s /usr/sbin/nologin appuser`
-5. `git clone https://github.com/ivanovich1071/AI-Salesperson /opt/ai-salesperson`
+5. Склонировать репозиторий, назначенный для `vibemind.by`, в `/opt/ai-salesperson`.
 6. Создать `/opt/ai-salesperson/.env` (см. раздел 4).
 7. `cd /opt/ai-salesperson && npm ci && npx prisma generate && npx prisma db push && npm run build`
 8. systemd-сервис `/etc/systemd/system/ai-salesperson.service`:

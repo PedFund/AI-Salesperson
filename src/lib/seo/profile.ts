@@ -32,7 +32,7 @@ export const ORG = {
   phoneHuman: "+375 29 7-200-700",
   telegram: "https://t.me/vibemindpro",
   telegramHandle: "@vibemindpro",
-  github: "https://github.com/ivanovich1071",
+  github: "https://github.com/PedFund",
   logo: "/images/vibemind-logo-full.png",
   icon: "/images/vibemind-icon.png",
 } as const;

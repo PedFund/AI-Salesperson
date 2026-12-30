@@ -306,4 +306,4 @@ npm run telegram:test
 
 Коммитить и пушить на GitHub после каждого законченного блока работы (см. правило в
 `.claude/CLAUDE.md`). Commit-стиль — Conventional Commits (`feat:`, `fix:`, `docs:`).
-Репозиторий: https://github.com/ivanovich1071/AI-Salesperson
+Для `vibemind.pro` рабочая ветка `codex/vibemind-pro-mirror` находится в [репозитории PedFund](https://github.com/PedFund/AI-Salesperson).
